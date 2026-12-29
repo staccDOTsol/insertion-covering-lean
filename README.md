@@ -45,6 +45,25 @@ with zero `O(q)` error, hence `insertion_density 2 1 = 1 / 2`.
 
 Prior-art note: Brown and Harary (1970) proved that the maximum arc count in a transitive-`K_{R+2}`-free digraph on `q` vertices is `2 * ex(q, K_{R+2})`, matching the complement of `modCover R` and establishing `insertion_density 2 R = 1 / (R + 1)` for all `R >= 1`.
 
+## Complete Lower Bound & Exact Density for All `R` (`InsertionCoveringAllR.lean`)
+
+`InsertionCoveringAllR.lean` (`439L`, `20,559B`, standalone zero-import Lean `4.37.1`, `0` errors, `0` warnings, `0` `sorry`, `0` `native_decide`, `4/4` theorems strictly within `[propext, Classical.choice, Quot.sound]`) proves Brown-Harary (1970) from scratch and closes `insertion_density 2 R = 1 / (R + 1)` for ALL `R : Nat`:
+
+| Theorem | Axioms | Statement |
+| --- | --- | --- |
+| `outNbrs_ttFree` | `[propext]` | If `V` has no transitive tournament `TT_{k+1}`, then `N^+(v)` is `TT_k`-free. |
+| `edgeCountOn_split` | `[propext, Classical.choice, Quot.sound]` | Splitting arcs by `S = N^+(v)` gives `\|E(V)\| <= 2 * \|S\| * (\|V\| - \|S\|) + \|E(S)\|`. |
+| `brown_harary_tt_free` | `[propext, Classical.choice, Quot.sound]` | Elementary Brown-Harary (1970) bound `k * \|E(V)\| <= (k - 1) * \|V\|^2` for all `k >= 1`. |
+| `insertion_cover_n2_all_R_lower` | `[propext, Classical.choice, Quot.sound]` | Exact lower bound `q * q <= (R + 1) * codeSize q inC` for all `q, R : Nat`. |
+
+Combined with `InsertionCoveringModSize.insertion_cover_n2_partition_upper`, this repo proves the complete, self-contained, zero-import two-sided exact sandwich for ALL `q, R : Nat`:
+
+```text
+q^2 <= (R + 1) * I(q, 2, R) <= q^2 + (R + 1)^2 / 4
+```
+
+hence `insertion_density 2 R = 1 / (R + 1)` for ALL `R : Nat`.
+
 ## Verification
 
 ```sh
@@ -53,6 +72,7 @@ lean --version
 
 lean -DautoImplicit=false InsertionCovering.lean
 lean -DautoImplicit=false InsertionCoveringModSize.lean
+lean -DautoImplicit=false InsertionCoveringAllR.lean
 shasum -a 256 -c SHA256SUMS.txt
 ```
 
