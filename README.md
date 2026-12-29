@@ -1,3 +1,5 @@
+> **Support independent research (one-time or monthly):** [Sponsor on GitHub Sponsors](https://github.com/sponsors/staccDOTsol)
+
 # insertion-covering-lean
 
 Standalone, zero-import Lean `4.37.1` formalization of exact large-alphabet insertion covering numbers for `google-deepmind/formal-conjectures#12843` (`arXiv:2606.15379`, Xie-Sun-Ge Section VII, `insertion_density`).
