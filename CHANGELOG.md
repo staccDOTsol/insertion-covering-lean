@@ -20,3 +20,4 @@
 - **Changed files:** `InsertionCovering.lean` (`699L`, `31,495B`), `README.md`, `LICENSE`, `CHANGELOG.md`, `SHA256SUMS.txt`.
 - **Metric delta:** New exact closed-form result `I(q, 2, 1) = (q * q + 1) / 2` with zero `O(q)` error (all `q : Nat`).
 - **Verification status:** `lean -DautoImplicit=false InsertionCovering.lean` exits `0` with `0` errors and `0` warnings; `0` imports, `0` `sorry`, `0` `native_decide`; `7/7` headline theorems strictly within `[propext, Classical.choice, Quot.sound]` (`insertion_cover_n1_exact` uses `[propext, Quot.sound]`); `SHA256SUMS.txt` verified `4/4 OK`.
+- 2026-12-29: Added GitHub Sponsors banner (one-time or monthly) at top of `README.md` and `.github/FUNDING.yml` (no code/proof files modified).
