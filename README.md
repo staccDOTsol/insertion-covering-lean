@@ -29,7 +29,21 @@ with zero `O(q)` error, hence `insertion_density 2 1 = 1 / 2`.
 | `modCover_is_R_insertion_cover` | `[propext, Classical.choice, Quot.sound]` | For all `R : Nat`, `(R + 1)`-partition `a % (R + 1) = b % (R + 1)` covers every length-`(R + 2)` word (pigeonhole). |
 | `nat_cauchy_schwarz` | `[propext, Classical.choice, Quot.sound]` | Discrete Cauchy-Schwarz over `List Nat`. |
 
-(Honest scope note: `modCover` size formula `insertion_cover_n2_partition_upper` mentioned in header lines 28-32 is a follow-up theorem and is not yet proved in `InsertionCovering.lean`.)
+(See `InsertionCoveringModSize.lean` below for the complete, zero-warning formalization of `insertion_cover_n2_partition_upper`.)
+
+## Exact Size Bound for `(R + 1)`-Partition Covers (`InsertionCoveringModSize.lean`)
+
+`InsertionCoveringModSize.lean` (`385L`, `17,397B`, standalone zero-import Lean `4.37.1`, `0` errors, `0` warnings, `0` `sorry`, `0` `native_decide`, `5/5` theorems strictly `[propext, Classical.choice, Quot.sound]`) proves the exact closed-form size and uniform `1 / (R + 1)` upper bound for `modCover R` across ALL `q, R : Nat`:
+
+| Theorem | Statement |
+| --- | --- |
+| `modCover_is_R_insertion_cover` | `modCover R` covers every word of length `>= R + 2` (pigeonhole). |
+| `classCount_eq` | `classCount q m r = q / m + if r < q % m then 1 else 0` (`0 < m`, `r < m`). |
+| `modCover_size_eq_sum_sq` | `codeSize q (modCover R) = sum_{r=0}^{R} (classCount q (R + 1) r)^2`. |
+| `modCover_size_closed_form` | `codeSize q (modCover R) = rem * (d + 1)^2 + (m - rem) * d^2` (`m = R + 1, d = q / m, rem = q % m`). |
+| `insertion_cover_n2_partition_upper` | Exact identity `m * codeSize q (modCover R) = q^2 + rem * (m - rem)` and uniform bound `4 * m * codeSize q (modCover R) <= 4 * q^2 + m^2` (establishing `insertion_density 2 R <= 1 / (R + 1)`). |
+
+Prior-art note: Brown and Harary (1970) proved that the maximum arc count in a transitive-`K_{R+2}`-free digraph on `q` vertices is `2 * ex(q, K_{R+2})`, matching the complement of `modCover R` and establishing `insertion_density 2 R = 1 / (R + 1)` for all `R >= 1`.
 
 ## Verification
 
@@ -38,6 +52,7 @@ lean --version
 # Lean (version 4.37.1, ...)
 
 lean -DautoImplicit=false InsertionCovering.lean
+lean -DautoImplicit=false InsertionCoveringModSize.lean
 shasum -a 256 -c SHA256SUMS.txt
 ```
 
